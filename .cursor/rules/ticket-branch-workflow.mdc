@@ -16,6 +16,6 @@ When adding or changing anything in this repo:
 ## Release / deploy
 
 - `develop` … 開発の統合ブランチ（デフォルト）
-- `main` … 本番。`develop`（またはリリース PR）を **`main` にマージすると Cloudflare Pages が本番デプロイ**する
+- `main` … 本番。`develop`（またはリリース PR）を **`main` にマージすると Cloudflare Workers が本番デプロイ**する
 
 Do not start implementation on `develop` or `main` directly. Do not skip the ticket for non-trivial changes.
