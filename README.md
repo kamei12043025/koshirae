@@ -43,10 +43,12 @@ npm run pages:deploy
 
 ### Git 連携（推奨）
 
+本番は **`main` へのマージでデプロイ** します。開発は `develop`、リリース時に `main` へマージする流れです。
+
 1. [Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages → Create → Pages → Connect to Git
 2. リポジトリ `kamei12043025/koshirae` を選択
 3. 設定:
-   - Production branch: `develop`
+   - Production branch: `main`
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Environment variable `NODE_VERSION`: `22`
@@ -55,4 +57,4 @@ npm run pages:deploy
    - `MICROCMS_SERVICE_DOMAIN`
    - `MICROCMS_API_KEY`
 
-以降、`develop` への push で自動デプロイされます。
+以降、`main` への push / マージで本番デプロイされます。`develop` や PR 向けプレビューは Cloudflare の Preview deployments で確認できます。
