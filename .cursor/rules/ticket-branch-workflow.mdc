@@ -1,0 +1,21 @@
+---
+description: Linear ticket first, then feature branch for every change
+alwaysApply: true
+---
+
+# Ticket → branch workflow
+
+When adding or changing anything in this repo:
+
+1. **Create a Linear ticket first** (team: Ryosuke kamei). Put the work In Progress when starting.
+2. **Branch from `develop`** using: `feature/ryo-<number>-<short-slug>`
+   - Example: `feature/ryo-67-favicon-logo-mark`
+3. **Implement, commit, push**, then open a PR with base `develop`.
+4. Reference the ticket ID in the PR title/body (e.g. `RYO-67: ...`).
+
+## Release / deploy
+
+- `develop` … 開発の統合ブランチ（デフォルト）
+- `main` … 本番。`develop`（またはリリース PR）を **`main` にマージすると Cloudflare Workers が本番デプロイ**する
+
+Do not start implementation on `develop` or `main` directly. Do not skip the ticket for non-trivial changes.
