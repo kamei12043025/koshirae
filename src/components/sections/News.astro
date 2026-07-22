@@ -1,0 +1,82 @@
+---
+import type { NewsItem } from '../../lib/microcms';
+import { formatNewsDate } from '../../lib/microcms';
+
+interface Props {
+  items: NewsItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="px-6 py-24 md:px-12 md:py-32" id="news">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-12 flex items-end justify-between md:mb-16">
+      <div>
+        <p class="mb-3 text-xs uppercase tracking-[0.2em] text-terracotta">News</p>
+        <h2 class="font-serif text-2xl font-medium md:text-3xl" style="line-height: 1.75;">お知らせ</h2>
+      </div>
+      <a
+        href="/news"
+        class="hidden border-b border-terracotta pb-px text-xs text-terracotta transition-opacity hover:opacity-50 md:inline-block"
+        style="text-decoration: none;"
+      >
+        すべて見る
+      </a>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {
+        items.map((item, i) => {
+          const summary = item.excerpt ?? item.body.replace(/<[^>]+>/g, '').slice(0, 80);
+          const dateLabel = formatNewsDate(item.date || item.publishedAt || '');
+          return (
+            <a
+              href={`/news/${item.id}`}
+              class="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-cream transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              style="text-decoration: none;"
+            >
+              <div
+                class="h-1 w-full"
+                style={`background-color: ${i === 0 ? '#B85A3E' : '#D4A373'}; opacity: ${i === 0 ? 1 : 0.6};`}
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <div class="mb-4 flex items-center gap-3">
+                  <span
+                    class="rounded-full px-2.5 py-0.5 text-xs"
+                    style={`background-color: ${item.tag === 'お知らせ' ? 'rgba(184,90,62,0.1)' : 'rgba(212,163,115,0.15)'}; color: ${item.tag === 'お知らせ' ? '#B85A3E' : '#8B6B3D'};`}
+                  >
+                    {item.tag}
+                  </span>
+                  <time class="text-xs text-muted-foreground">{dateLabel}</time>
+                </div>
+                <h3 class="mb-3 font-serif text-sm font-medium text-ink" style="line-height: 1.8;">
+                  {item.title}
+                </h3>
+                <p class="flex-1 text-xs text-muted-foreground" style="line-height: 1.9;">
+                  {summary}
+                </p>
+                <div class="mt-5 flex items-center gap-1.5 text-xs text-terracotta transition-all duration-300 group-hover:gap-2.5">
+                  続きを読む
+                  <svg class="size-2.5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <div class="mt-8 text-center md:hidden">
+      <a
+        href="/news"
+        class="border-b border-terracotta pb-px text-xs text-terracotta"
+        style="text-decoration: none;"
+      >
+        すべて見る
+      </a>
+    </div>
+  </div>
+</section>

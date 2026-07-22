@@ -1,0 +1,77 @@
+---
+const items = [
+  {
+    concern: 'Webサイトはあるけど、お店の雰囲気が全然伝わっていない気がする。',
+    answer: '空気感・光・質感まで設計し直します。',
+  },
+  {
+    concern: 'テンプレートで作ったので、他のお店と同じに見えてしまっている。',
+    answer: 'あなたのお店だけのオリジナルデザインを仕立てます。',
+  },
+  {
+    concern: 'メニューを更新したいのに、業者に頼むと時間もお金もかかる。',
+    answer: 'スマホから自分で更新できるCMSを組み込みます。',
+  },
+  {
+    concern: '写真が古くて、今のお店の魅力をうまく出せていない。',
+    answer: '撮影のディレクションからご一緒します。',
+  },
+  {
+    concern: 'SNSはやっているけど、ホームページが古くて紹介しづらい。',
+    answer: 'SNSと連動した、紹介したくなるサイトにします。',
+  },
+  {
+    concern: '開業したばかりで、集客につながるサイトをまず作りたい。',
+    answer: 'スピードと質を両立したプランをご用意しています。',
+  },
+];
+---
+
+<section id="concerns" class="px-6 py-24 md:px-12 md:py-36" style="background-color: #2B2625;">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-16 md:mb-20">
+      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-gold">こんなお悩みに</p>
+      <h2 class="font-serif text-2xl font-medium text-cream md:text-3xl lg:text-4xl" style="line-height: 1.78;">
+        そのお悩み、<br />koshiraeが解決します。
+      </h2>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((item) => (
+          <div
+            class="group rounded-2xl border border-cream/10 bg-cream/5 p-8 transition-all duration-300 hover:-translate-y-1"
+          >
+            <div class="mb-5 flex gap-3">
+              <span class="mt-0.5 shrink-0 text-base leading-none text-gold">？</span>
+              <p class="text-sm leading-relaxed text-cream/65" style="line-height: 1.85;">
+                「{item.concern}」
+              </p>
+            </div>
+            <div class="mb-5 h-px w-full bg-gold/30"></div>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 shrink-0 text-base leading-none text-terracotta">→</span>
+              <p class="font-serif text-sm font-medium text-cream" style="line-height: 1.75;">{item.answer}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 text-center">
+      <p class="mb-6 text-sm text-cream/50" style="line-height: 1.9;">
+        ひとつでも「あるある」と感じたら、まずお気軽にご相談ください。
+      </p>
+      <a
+        href="/contact"
+        class="group inline-flex items-center gap-3 rounded-full bg-terracotta px-7 py-3.5 text-sm text-cream transition-all duration-300 hover:gap-5"
+        style="text-decoration: none;"
+      >
+        無料で相談してみる
+        <svg class="size-3.5 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

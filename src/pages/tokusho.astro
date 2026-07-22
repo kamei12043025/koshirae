@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const rows = [
+  { label: '販売事業者', value: 'koshirae' },
+  { label: '運営責任者', value: '（お問い合わせにてご確認ください）' },
+  { label: '所在地', value: '（お問い合わせにてご確認ください）' },
+  { label: 'メールアドレス', value: 'お問い合わせフォームよりご連絡ください' },
+  { label: 'サービス内容', value: '飲食店・食関連店舗向け Webサイト制作・デザイン・CMS構築' },
+  {
+    label: '販売価格',
+    value: '各プランページに記載の通り（税別）。詳細はお見積りにてご提示します。',
+  },
+  { label: '支払方法', value: '銀行振込（制作開始前に50%、納品時に残50%）' },
+  { label: '支払時期', value: '請求書発行後14日以内' },
+  {
+    label: '役務の提供時期',
+    value: '契約締結後、双方合意のスケジュールに従い提供します。',
+  },
+  {
+    label: 'キャンセル・返金',
+    value:
+      '制作開始後のキャンセルは、進行状況に応じたキャンセル料が発生します。制作開始前のキャンセルは着手金を除き返金します。詳細は契約書をご確認ください。',
+  },
+  {
+    label: '動作環境',
+    value:
+      '納品サイトは最新版のChrome・Safari・Firefox・Edgeおよびそれらのモバイル版での動作を確認します。古いブラウザでの表示は保証対象外となる場合があります。',
+  },
+];
+---
+
+<Layout title="特定商取引法に基づく表記 | koshirae">
+  <div class="min-h-screen bg-cream text-ink">
+    <div class="bg-cream-deep px-6 pt-32 pb-14 md:px-12 md:pt-40">
+      <div class="mx-auto max-w-3xl">
+        <a
+          href="/"
+          class="mb-6 inline-flex items-center gap-2 text-xs text-muted-foreground transition-opacity hover:opacity-55"
+          style="text-decoration: none;"
+        >
+          ← トップページへ戻る
+        </a>
+        <p class="mb-4 text-xs uppercase tracking-[0.2em] text-terracotta">
+          Specified Commercial Transactions
+        </p>
+        <h1 class="mb-4 font-serif text-2xl font-medium md:text-3xl lg:text-4xl" style="line-height: 1.75;">
+          特定商取引法に基づく表記
+        </h1>
+        <p class="text-xs text-muted-foreground">2024年1月1日 制定</p>
+      </div>
+    </div>
+
+    <div class="px-6 py-16 md:px-12 md:py-24">
+      <div class="mx-auto max-w-3xl">
+        <p class="mb-10 text-sm text-ink-soft" style="line-height: 2;">
+          特定商取引に関する法律第11条に基づき、以下の通り表記します。
+        </p>
+
+        <div class="overflow-hidden rounded-2xl border border-ink/12">
+          {
+            rows.map((row, i) => (
+              <div
+                class:list={['grid md:grid-cols-[200px_1fr]', i !== rows.length - 1 && 'border-b border-ink/8']}
+              >
+                <div class="border-r border-ink/8 bg-panel px-6 py-4 font-serif text-sm font-medium text-ink">
+                  {row.label}
+                </div>
+                <div class="bg-cream px-6 py-4 text-sm text-ink-soft" style="line-height: 1.85;">
+                  {row.value}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <p class="mt-10 text-xs text-muted-foreground" style="line-height: 1.9;">
+          ※ 個人情報保護の観点から、住所・電話番号等の一部情報は請求があった場合に遅滞なく開示します。
+        </p>
+
+        <div class="mt-14 text-center">
+          <a
+            href="/contact"
+            class="border-b border-terracotta pb-px text-sm text-terracotta transition-opacity hover:opacity-55"
+            style="text-decoration: none;"
+          >
+            ご不明な点はお問い合わせください
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

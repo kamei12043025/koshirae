@@ -1,0 +1,71 @@
+---
+interface Section {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  label: string;
+  title: string;
+  updated: string;
+  sections: Section[];
+  intro?: string;
+}
+
+const { label, title, updated, sections, intro } = Astro.props;
+---
+
+<div class="min-h-screen bg-cream text-ink">
+  <div class="bg-cream-deep px-6 pt-32 pb-14 md:px-12 md:pt-40">
+    <div class="mx-auto max-w-3xl">
+      <a
+        href="/"
+        class="mb-6 inline-flex items-center gap-2 text-xs text-muted-foreground transition-opacity hover:opacity-55"
+        style="text-decoration: none;"
+      >
+        ← トップページへ戻る
+      </a>
+      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-terracotta">{label}</p>
+      <h1 class="mb-4 font-serif text-2xl font-medium md:text-3xl lg:text-4xl" style="line-height: 1.75;">
+        {title}
+      </h1>
+      <p class="text-xs text-muted-foreground">{updated}</p>
+    </div>
+  </div>
+
+  <div class="px-6 py-16 md:px-12 md:py-24">
+    <div class="mx-auto max-w-3xl">
+      {
+        intro && (
+          <p class="mb-12 text-sm text-ink-soft" style="line-height: 2;">
+            {intro}
+          </p>
+        )
+      }
+      <div class="space-y-10">
+        {
+          sections.map((s) => (
+            <div class="border-b border-ink/10 pb-10">
+              <h2 class="mb-4 font-serif text-base font-medium md:text-lg" style="line-height: 1.75;">
+                {s.title}
+              </h2>
+              <p class="whitespace-pre-line text-sm text-ink-soft" style="line-height: 2;">
+                {s.body}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-16 text-center">
+        <a
+          href="/contact"
+          class="border-b border-terracotta pb-px text-sm text-terracotta transition-opacity hover:opacity-55"
+          style="text-decoration: none;"
+        >
+          ご不明な点はお問い合わせください
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

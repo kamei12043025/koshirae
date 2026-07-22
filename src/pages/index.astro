@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Marquee from '../components/sections/Marquee.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import PainPoints from '../components/sections/PainPoints.astro';
+import Process from '../components/sections/Process.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import StudioMessage from '../components/sections/StudioMessage.astro';
+import News from '../components/sections/News.astro';
+import HomeCta from '../components/sections/HomeCta.astro';
+import { getNewsList } from '../lib/microcms';
+
+const news = await getNewsList(4);
+---
+
+<Layout>
+  <div class="overflow-x-clip bg-cream text-ink">
+    <Hero />
+    <Marquee />
+    <Philosophy />
+    <PainPoints />
+    <Process />
+    <Pricing />
+    <StudioMessage />
+    <News items={news} />
+    <HomeCta />
+  </div>
+</Layout>

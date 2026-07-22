@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactPage from '../components/contact/ContactPage';
+
+const plan = Astro.url.searchParams.get('plan') ?? '';
+const ssgformEndpoint = import.meta.env.PUBLIC_SSGFORM_ENDPOINT ?? '';
+---
+
+<Layout title="お問い合わせ | koshirae" description="お店のこと、聞かせてください。無料相談を受け付けています。">
+  <div class="min-h-screen bg-cream text-ink">
+    <div class="relative overflow-hidden bg-cream-deep px-6 pt-32 pb-16 md:px-12 md:pt-40 md:pb-20">
+      <div
+        class="absolute top-0 right-0 hidden h-64 w-64 rounded-bl-[80px] opacity-18 md:block"
+        style="background-color: #D4A373;"
+      >
+      </div>
+      <div class="relative z-10 mx-auto max-w-7xl">
+        <a
+          href="/"
+          class="mb-6 inline-flex items-center gap-2 text-xs text-muted-foreground transition-opacity hover:opacity-55"
+          style="text-decoration: none;"
+        >
+          ← トップページへ戻る
+        </a>
+        <p class="mb-5 text-xs uppercase tracking-[0.2em] text-terracotta">Free Consultation</p>
+        <h1 class="mb-5 font-serif text-3xl font-medium text-ink md:text-4xl lg:text-5xl" style="line-height: 1.78;">
+          お店のこと、<br />聞かせてください。
+        </h1>
+        <p class="max-w-[44ch] text-sm text-ink-soft md:text-base" style="line-height: 2;">
+          まずは無料でご相談を承っています。<br />
+          どんな小さなご質問でも、お気軽にどうぞ。
+        </p>
+      </div>
+    </div>
+
+    <ContactPage client:load initialPlan={plan} ssgformEndpoint={ssgformEndpoint} />
+  </div>
+</Layout>

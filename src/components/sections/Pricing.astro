@@ -1,0 +1,90 @@
+---
+const umeFeatures = ['デザインデータ実装', 'CMS組み込み（基本）', 'スマートフォン対応', '公開後サポート1ヶ月'];
+const takeFeatures = [
+  '梅プランすべて含む',
+  'ブランドコンセプト設計',
+  'フルオリジナルデザイン',
+  'microCMS完全構築',
+  '撮影ディレクション支援',
+  '公開後サポート3ヶ月',
+];
+---
+
+<section class="px-6 py-24 md:px-12 md:py-36" id="plan">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-16 text-center md:mb-20">
+      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-terracotta">Pricing</p>
+      <h2 class="font-serif text-2xl font-medium md:text-3xl lg:text-4xl" style="line-height: 1.78;">
+        明朗な2つの制作プラン
+      </h2>
+      <p class="mt-3 text-sm text-muted-foreground">まずはご相談ください。お店の状況に合ったプランをご提案します。</p>
+    </div>
+
+    <div class="mx-auto grid max-w-3xl gap-6 md:grid-cols-2 md:gap-8">
+      <div class="rounded-2xl border border-ink/15 bg-cream p-10">
+        <p class="mb-5 text-xs uppercase tracking-[0.15em] text-muted-foreground">梅 プラン</p>
+        <p class="mb-1 font-serif text-3xl font-medium">15万円〜</p>
+        <p class="mb-7 text-xs text-muted-foreground">税別・コンテンツ別途</p>
+        <h3 class="mb-3 font-serif text-sm font-medium" style="line-height: 1.85;">
+          LP・デザイン制作済み向け<br />スピード実装プラン
+        </h3>
+        <p class="mb-7 text-sm text-ink-soft" style="line-height: 1.95;">
+          デザインデータをお持ちの方、または簡易LPを迅速に公開したいお店向けの実装特化プランです。
+        </p>
+        <div class="mb-10 space-y-2.5">
+          {
+            umeFeatures.map((item) => (
+              <div class="flex items-center gap-3 text-sm">
+                <svg class="size-3.5 shrink-0 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                <span>{item}</span>
+              </div>
+            ))
+          }
+        </div>
+        <a
+          href="/contact?plan=ume"
+          class="block w-full rounded-full border border-ink py-3.5 text-center text-sm text-ink transition-all duration-300 hover:bg-ink hover:text-white"
+          style="text-decoration: none; background: transparent;"
+        >
+          このプランで相談する
+        </a>
+      </div>
+
+      <div class="relative overflow-hidden rounded-2xl bg-ink p-10 text-cream">
+        <div class="absolute top-5 right-5 rounded-full bg-terracotta px-2.5 py-1 text-[0.6rem] tracking-[0.07em] text-cream">
+          一番人気
+        </div>
+        <p class="mb-5 text-xs uppercase tracking-[0.15em] text-gold">竹 プラン</p>
+        <p class="mb-1 font-serif text-3xl font-medium text-cream">40万円〜</p>
+        <p class="mb-7 text-xs text-cream/40">税別・コンテンツ別途</p>
+        <h3 class="mb-3 font-serif text-sm font-medium text-cream" style="line-height: 1.85;">
+          フルカスタム デザイン〜<br />爆速構築パッケージ
+        </h3>
+        <p class="mb-7 text-sm text-cream/62" style="line-height: 1.95;">
+          ヒアリング・コンセプト設計から、デザイン、実装、CMS構築まで一貫してお任せいただけるフルパッケージです。
+        </p>
+        <div class="mb-10 space-y-2.5">
+          {
+            takeFeatures.map((item) => (
+              <div class="flex items-center gap-3 text-sm">
+                <svg class="size-3.5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                <span class="text-cream">{item}</span>
+              </div>
+            ))
+          }
+        </div>
+        <a
+          href="/contact?plan=take"
+          class="block w-full rounded-full bg-terracotta py-3.5 text-center text-sm text-cream transition-opacity duration-300 hover:opacity-85"
+          style="text-decoration: none;"
+        >
+          このプランで相談する
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

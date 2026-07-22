@@ -1,0 +1,29 @@
+---
+const MARQUEE_ITEMS = [
+  'Web Design',
+  '飲食店専門',
+  'Restaurant Branding',
+  'ストーリー設計',
+  'CMS構築',
+  'フルカスタム',
+  'Artisan Craft',
+  '丁寧なヒアリング',
+];
+---
+
+<div class="overflow-hidden border-y border-border bg-cream-deep py-3.5">
+  <div class="marquee-track">
+    {
+      [0, 1].map(() => (
+        <div class="flex shrink-0">
+          {MARQUEE_ITEMS.map((item) => (
+            <span class="inline-flex items-center gap-6 px-7 text-xs uppercase tracking-[0.2em] whitespace-nowrap text-terracotta">
+              {item}
+              <span class="text-base text-gold">·</span>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

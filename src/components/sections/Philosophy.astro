@@ -1,0 +1,50 @@
+---
+import FadeIn from '../FadeIn';
+
+const cards = [
+  {
+    num: '01',
+    title: '「お店の物語」を\n丁寧に聴く',
+    body: '創業のきっかけ、こだわりのレシピ、空間への想い。店主から直接ヒアリングし、そのお店にしかない「文脈」を言葉と映像で丁寧に掬い取ります。',
+  },
+  {
+    num: '02',
+    title: '空気感まで伝える\nビジュアル設計',
+    body: '光の入り方、食材の質感、BGMの温度感。写真・動画の選定から構成まで、画面の前にいながら「そこに行きたくなる」デザインを追求します。',
+  },
+  {
+    num: '03',
+    title: '「今のおすすめ」を\nすぐに届けられる仕組み',
+    body: 'microCMSを活用し、スマートフォンから日替わりメニュー・旬のおすすめを即日更新。制作後も、お店が自走できる仕組みを一緒に整えます。',
+  },
+];
+---
+
+<section class="px-6 py-24 md:px-12 md:py-36" id="concept">
+  <div class="mx-auto max-w-7xl">
+    <FadeIn client:visible className="mb-16 md:mb-20">
+      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-terracotta">Our Promise</p>
+      <h2 class="font-serif text-2xl font-medium md:text-3xl lg:text-4xl" style="line-height: 1.78;">
+        koshiraeが大切にしていること
+      </h2>
+      <p class="mt-2.5 text-sm text-muted-foreground italic">お店の良さを引き出す 3つの約束</p>
+    </FadeIn>
+
+    <div class="grid md:grid-cols-3">
+      {
+        cards.map((card, i) => (
+          <FadeIn client:visible delay={i * 0.14} className={i > 0 ? 'border-t border-border md:border-t-0 md:border-l' : ''}>
+            <div class="group cursor-default px-10 py-12 md:px-14">
+              <span class="mb-8 block text-5xl font-light leading-none text-ink/15">{card.num}</span>
+              <h3 class="mb-5 whitespace-pre-line font-serif text-lg font-medium md:text-xl" style="line-height: 1.9;">
+                {card.title}
+              </h3>
+              <p class="text-sm text-ink-soft" style="line-height: 2;">{card.body}</p>
+              <div class="mt-8 h-px w-8 bg-terracotta transition-all duration-500 group-hover:w-16"></div>
+            </div>
+          </FadeIn>
+        ))
+      }
+    </div>
+  </div>
+</section>

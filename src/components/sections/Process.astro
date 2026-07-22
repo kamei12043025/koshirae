@@ -1,0 +1,87 @@
+---
+const steps = [
+  {
+    step: '01',
+    title: '無料ヒアリング',
+    duration: 'Day 1〜3',
+    desc: 'まずはお店のことをじっくり聞かせてください。創業の経緯、こだわりのメニュー、お店の雰囲気、理想のお客様像。その会話の中からWebサイトのコンセプトが生まれます。',
+    note: 'オンライン or お電話 / 約60分',
+  },
+  {
+    step: '02',
+    title: 'コンセプト設計・お見積り',
+    duration: 'Day 4〜7',
+    desc: 'ヒアリングをもとに、お店の「らしさ」を言語化したコンセプトシートとお見積りをご提案します。方向性にご納得いただいてから制作に進みます。',
+    note: '無料・修正対応あり',
+  },
+  {
+    step: '03',
+    title: 'デザイン制作',
+    duration: 'Week 2〜4',
+    desc: 'カラー・フォント・写真の選定から、各ページのレイアウトまで丁寧に仕立てます。途中でフィードバックをいただきながら、一緒に仕上げていきます。',
+    note: '修正2回まで含む',
+  },
+  {
+    step: '04',
+    title: '実装・CMS構築',
+    duration: 'Week 4〜6',
+    desc: 'デザインをそのままWebに落とし込み、スマートフォンからメニューやお知らせを更新できるCMSを設定します。公開前に動作確認を一緒に行います。',
+    note: 'microCMS使用',
+  },
+  {
+    step: '05',
+    title: '公開・引き渡し',
+    duration: 'Week 6〜',
+    desc: '公開後はCMSの使い方レクチャーを実施。「自分で更新できる」状態にしてお渡しします。公開後サポート期間中は気軽にご質問いただけます。',
+    note: 'レクチャー込み',
+  },
+  {
+    step: '06',
+    title: '継続サポート',
+    duration: '公開後〜',
+    desc: '季節のメニュー変更、写真の差し替え、ページ追加など、お店が成長するにつれてサイトもアップデートできます。長くお付き合いできるパートナーでありたいと思っています。',
+    note: 'スポット対応 or 月次プラン',
+  },
+];
+---
+
+<section class="bg-cream-deep px-6 py-24 md:px-12 md:py-36" id="works">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-16 md:mb-20">
+      <p class="mb-4 text-xs uppercase tracking-[0.2em] text-terracotta">How We Work</p>
+      <h2 class="font-serif text-2xl font-medium md:text-3xl lg:text-4xl" style="line-height: 1.78;">
+        ご相談から公開まで、<br />一緒に進めます。
+      </h2>
+      <p class="mt-3 text-sm text-muted-foreground" style="line-height: 1.9;">
+        はじめてのWeb制作でも安心できるよう、各ステップで丁寧にサポートします。
+      </p>
+    </div>
+
+    <div class="relative">
+      <div class="absolute top-10 bottom-10 left-[2.35rem] hidden w-px bg-ink/10 md:block"></div>
+      <div class="space-y-6 md:grid md:grid-cols-2 md:gap-x-20 md:gap-y-12 md:space-y-0">
+        {
+          steps.map((item) => (
+            <div class="group flex gap-6 md:gap-8">
+              <div class="relative shrink-0">
+                <div class="flex h-[4.7rem] w-[4.7rem] items-center justify-center rounded-full border border-ink/15 bg-cream transition-colors duration-300 group-hover:bg-terracotta">
+                  <span class="text-sm font-medium tracking-[0.04em] text-terracotta transition-colors duration-300 group-hover:text-cream">
+                    {item.step}
+                  </span>
+                </div>
+              </div>
+              <div class="flex-1 border-b border-ink/10 pt-3 pb-8">
+                <div class="mb-2 flex flex-wrap items-center gap-3">
+                  <h3 class="font-serif text-base font-medium md:text-lg">{item.title}</h3>
+                  <span class="rounded-full bg-ink/7 px-2.5 py-1 text-xs text-muted-foreground">{item.duration}</span>
+                </div>
+                <p class="mb-3 text-sm text-ink-soft" style="line-height: 1.95;">{item.desc}</p>
+                <span class="inline-block rounded-full bg-terracotta/10 px-3 py-1 text-xs text-terracotta">{item.note}</span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

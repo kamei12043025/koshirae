@@ -1,0 +1,85 @@
+---
+import Logo from './Logo.astro';
+---
+
+<footer style="background-color: #EAE0D4;">
+  <div class="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
+    <div class="grid items-start gap-12 md:grid-cols-[1fr_auto_auto] md:gap-20">
+      <div>
+        <Logo height={30} />
+        <p class="mt-5 max-w-[28ch] font-serif text-sm leading-[1.95] text-ink-soft">
+          飲食店の「らしさ」を丁寧にすくい上げ、<br />
+          一目で魅力が伝わるWebサイトを仕立てます。
+        </p>
+        <p class="mt-4 text-xs uppercase tracking-[0.2em] text-terracotta">
+          Food &amp; Restaurant Web Design Studio
+        </p>
+      </div>
+
+      <div>
+        <p class="mb-5 text-xs uppercase tracking-[0.18em] text-muted-foreground">Navigation</p>
+        <nav class="flex flex-col gap-3">
+          {
+            [
+              { label: 'コンセプト', anchor: 'concept' },
+              { label: 'こんなお悩みに', anchor: 'concerns' },
+              { label: '制作の流れ', anchor: 'works' },
+              { label: 'プラン', anchor: 'plan' },
+              { label: 'ストーリー', anchor: 'story' },
+              { label: 'お知らせ', anchor: 'news' },
+            ].map((item) => (
+              <a
+                href={`/#${item.anchor}`}
+                class="font-serif text-sm text-ink transition-opacity duration-200 hover:opacity-50"
+                style="text-decoration: none;"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div>
+        <p class="mb-5 text-xs uppercase tracking-[0.18em] text-muted-foreground">Contact</p>
+        <p class="mb-6 font-serif text-sm leading-[1.85] text-ink">
+          まずはお気軽に<br />ご相談ください。
+        </p>
+        <a
+          href="/contact"
+          class="group inline-flex items-center gap-2 border-b border-terracotta pb-px text-sm text-terracotta transition-all duration-300 hover:gap-3"
+          style="text-decoration: none;"
+        >
+          無料相談フォームへ
+          <svg
+            class="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t" style="border-color: rgba(43,38,37,0.12);">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-5 md:flex-row md:px-12">
+      <div class="flex flex-wrap justify-center gap-5 text-xs text-muted-foreground md:justify-start">
+        <a href="/privacy" class="text-muted-foreground transition-opacity duration-200 hover:opacity-60" style="text-decoration: none;">
+          プライバシーポリシー
+        </a>
+        <a href="/guidelines" class="text-muted-foreground transition-opacity duration-200 hover:opacity-60" style="text-decoration: none;">
+          制作ガイドライン
+        </a>
+        <a href="/tokusho" class="text-muted-foreground transition-opacity duration-200 hover:opacity-60" style="text-decoration: none;">
+          特定商取引法に基づく表記
+        </a>
+      </div>
+      <p class="text-xs text-muted-foreground">© {new Date().getFullYear()} koshirae. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
