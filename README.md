@@ -28,3 +28,31 @@ npm run dev
 - `npm run dev` — 開発サーバー
 - `npm run build` — 静的ビルド
 - `npm run preview` — ビルド結果のプレビュー
+- `npm run pages:deploy` — Cloudflare Pages へデプロイ（要 `npx wrangler login`）
+
+## Deploy (Cloudflare Pages)
+
+静的 SSG のためアダプターは不要。`dist/` を Pages に載せます。
+
+### CLI（初回・手動）
+
+```bash
+npx wrangler login
+npm run pages:deploy
+```
+
+### Git 連携（推奨）
+
+1. [Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages → Create → Pages → Connect to Git
+2. リポジトリ `kamei12043025/koshirae` を選択
+3. 設定:
+   - Production branch: `develop`
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Environment variable `NODE_VERSION`: `22`
+4. Build 用の環境変数を追加:
+   - `PUBLIC_SSGFORM_ENDPOINT`
+   - `MICROCMS_SERVICE_DOMAIN`
+   - `MICROCMS_API_KEY`
+
+以降、`develop` への push で自動デプロイされます。
